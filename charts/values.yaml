@@ -1,0 +1,23 @@
+replicaCount: 1
+
+image:
+  repository: reg.sepidan.net/sepidan/insuretech
+  tag: latest
+  pullPolicy: Always
+
+imagePullSecrets:
+  - name: regcred
+
+service:
+  type: ClusterIP
+  port: 9099
+
+env:
+  TOMCAT_PORT: "9099"
+  POSTGRES_HOST: "localhost"
+  POSTGRES_DATABASE: "insuretech"
+  POSTGRES_USER: "db_user"
+  SPRING_PROFILES_ACTIVE: "dev"
+
+secret:
+  POSTGRES_PASSWORD: "very_secret"

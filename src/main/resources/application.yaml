@@ -1,0 +1,83 @@
+database:
+  url: jdbc:postgresql://0.0.0.0:5432/insuretech
+  username: db_user
+  password: very_secret
+
+server:
+  port: 9099
+  tomcat:
+    threads:
+      max: 600
+
+spring:
+  application:
+    name: insurtech
+    version: 0.0.1
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+  banner:
+    charset: utf-8
+    location: static/banner/sepidan-insurtech.txt
+  datasource:
+    url: ${database.url}
+    username: ${database.username}
+    password: ${database.password}
+    driver-class-name: org.postgresql.Driver
+    type: com.zaxxer.hikari.HikariDataSource
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      idle-timeout: 60000        # 1 minutes
+      max-lifetime: 1800000      # 30 minutes
+      connection-timeout: 30000  # 30 second
+      pool-name: InsurtechPool
+
+  data:
+    redis:
+      database: 0
+      host: localhost
+      port: 6379
+      password: very_secret
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        cache:
+          use_second_level_cache: true
+          use_query_cache: true
+
+  cache:
+    type: redis
+    redis:
+      time-to-live: 300000
+      cache-null-values: false
+
+  liquibase:
+    enabled: true
+    change-log: classpath:/db/db.changelog-master.yaml
+    url: ${database.url}
+    user: ${database.username}
+    password: ${database.password}
+
+  devtools:
+    add-properties: false
+    restart:
+      enabled: false
+    livereload:
+      enabled: false
+
+springdoc:
+  swagger-ui:
+    path: /api-docs/swagger-ui
+  api-docs:
+    path: /api-docs/manual
+
+logging:
+  level:
+    web: debug
+    liquibase: debug
+    feign: debug

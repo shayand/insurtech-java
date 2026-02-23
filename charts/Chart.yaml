@@ -1,0 +1,6 @@
+apiVersion: v2
+name: insuretech
+description: A Helm chart for insuretech service
+type: application
+version: 0.1.8
+appVersion: "latest"
