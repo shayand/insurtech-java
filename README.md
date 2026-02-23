@@ -2,6 +2,8 @@
 
 Insurance Quotes Management REST API for managing insurance providers and quotes.
 
+![insure tech swagger ui](insuretech-swagger-screenshot.png)
+
 ## Technology Stack
 
 - **Java 21** with **Spring Boot 3.4.6**
